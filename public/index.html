@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureFlow — RBAC Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="login-screen" class="auth-shell">
+    <section class="auth-panel brand-panel"><div class="brand"><span class="brand-mark">S</span> SecureFlow</div><div class="hero-copy"><span class="eyebrow">ROLE-BASED ACCESS CONTROL</span><h1>Security that fits every role.</h1><p>JWT-powered access control with protected routes, token lifecycle management, and permission-aware experiences.</p></div><div class="feature-list"><span>✓ Signed JWT sessions</span><span>✓ Server-side route protection</span><span>✓ Granular role permissions</span></div></section>
+    <section class="auth-panel form-panel"><div class="login-card"><span class="eyebrow blue">WELCOME BACK</span><h2>Sign in to your workspace</h2><p class="muted">Use a demo account to explore the experience.</p><form id="login-form"><label>Email<input id="email" type="email" required value="admin@secureflow.dev"></label><label>Password<input id="password" type="password" required value="password123"></label><p id="login-error" class="form-error" hidden></p><button class="primary full" type="submit">Sign in <span>→</span></button></form><div class="demo-users"><b>Demo accounts</b><button data-email="admin@secureflow.dev">Admin <small>full access</small></button><button data-email="editor@secureflow.dev">Editor <small>reports access</small></button><button data-email="viewer@secureflow.dev">Viewer <small>dashboard only</small></button></div></div></section>
+  </main>
+  <main id="app-screen" class="app-shell" hidden>
+    <aside class="sidebar"><div class="brand"><span class="brand-mark">S</span> SecureFlow</div><nav><button class="nav-item active" data-page="dashboard">⌂ <span>Dashboard</span></button><button class="nav-item" data-page="reports" data-permission="reports:read">▤ <span>Reports</span></button><button class="nav-item" data-page="users" data-permission="users:read">♙ <span>User management</span></button><button class="nav-item" data-page="settings" data-permission="settings:write">⚙ <span>Security settings</span></button></nav><div class="sidebar-bottom"><div class="secure-note">● All systems secure</div><button id="logout" class="logout">← Sign out</button></div></aside>
+    <section class="workspace"><header><div><p id="page-kicker" class="eyebrow blue">OVERVIEW</p><h1 id="page-title">Dashboard</h1></div><div class="user-menu"><div id="avatar" class="avatar"></div><div><b id="user-name"></b><small id="user-role"></small></div></div></header><div id="page-content"></div></section>
+  </main>
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

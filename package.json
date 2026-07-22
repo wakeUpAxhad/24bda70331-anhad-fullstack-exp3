@@ -1,0 +1,14 @@
+{
+  "name": "rbac-route-protection",
+  "version": "1.0.0",
+  "description": "Unit 1 Experiment 3 - JWT RBAC and route protection",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
